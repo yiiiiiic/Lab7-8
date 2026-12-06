@@ -60,3 +60,15 @@ for (const item of menuItems) {
 }
 
 // Task 5: Function with a loop (totalPrice)
+// Add up the prices of all items.
+function totalPrice(items) {
+  let total = 0;
+
+  for (const item of items) {
+    total += item.price;
+  }
+
+  return total;
+}
+
+show(`Total price: $${totalPrice(menuItems)}`);
