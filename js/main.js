@@ -1,6 +1,6 @@
 // Lab 7 &8: Campus Cafe page (index.html). Test after each step.
 // If you use an AI tool, describe how you used it in a comment here.
-
+// I used ChatGPT to translate the assignment, provide JavaScript examples, and help debug my code.
 // PART B: CHANGE THE PAGE
 // - Set the h1 (#pageTitle) text to a title of your choice.
 // - Hide note button (#noteBtn): toggle the class d-none on #note,
@@ -40,4 +40,53 @@ themeBtn.addEventListener("click", () => {
 // - Draw the cards into #tourList with map and join.
 // - Save buttons toggle is-saved, the text Save / Saved and aria-pressed.
 //   #savedCount always shows how many items are saved.
+// Format the price shown on each card.
+function priceLabel(price) {
+  if (price === 0) {
+    return "Free";
+  }
 
+  if (price < 5) {
+    return "Under $5";
+  }
+
+  return `$${price}`;
+}
+
+// Build one menu card from an item.
+function cardHTML(item) {
+  return `
+    <div class="col-12 md:col-6 lg:col-4">
+      <article class="card h-100">
+        <div class="card-body">
+          <h2 class="h5">${item.title}</h2>
+          <p>${item.category}</p>
+          <p>${priceLabel(item.price)}</p>
+          <button type="button" class="save-btn" data-id="${item.id}" aria-pressed="false">
+            Save
+          </button>
+        </div>
+      </article>
+    </div>
+  `;
+}
+
+const tourList = document.querySelector("#tourList");
+const savedCount = document.querySelector("#savedCount");
+
+savedCount.parentElement.setAttribute("role", "status");
+tourList.innerHTML = items.map(cardHTML).join("");
+
+// Handle all Save buttons with one listener on the list.
+tourList.addEventListener("click", (event) => {
+  const button = event.target.closest(".save-btn");
+
+  if (!button) {
+    return;
+  }
+
+  const isSaved = button.classList.toggle("is-saved");
+  button.textContent = isSaved ? "Saved" : "Save";
+  button.setAttribute("aria-pressed", String(isSaved));
+  savedCount.textContent = tourList.querySelectorAll(".save-btn.is-saved").length;
+});
