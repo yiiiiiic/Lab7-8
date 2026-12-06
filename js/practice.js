@@ -21,7 +21,21 @@ visits += 1;
 show(`Hello, ${name} from ${city}. Visits: ${visits}.`);
 
 // Task 2: Function and if (ticketLabel)
+function ticketLabel(age) {
+  if (age < 12) {
+    return "Child";
+  }
 
+  if (age < 65) {
+    return "Adult";
+  }
+
+  return "Senior";
+}
+
+show(`Age 8: ${ticketLabel(8)}`);
+show(`Age 30: ${ticketLabel(30)}`);
+show(`Age 70: ${ticketLabel(70)}`);
 
 // Task 3: Array of places
 
